@@ -1,0 +1,8 @@
+30.04.2026 isler.php ve styles.css oluşturuldu ana sayfa tasarımı yapıldı.
+3.05.2026 musteri.php ve müşteri.css sayfaları tasarlandı müşteri eklemke için.
+4.05.2026 veri tabanı planlandı ve oluşturldu.
+5.05.2026 is-ekleme.php sayfası kaldırıldı; iş seçme ekranı musteri.php içinde aynı sayfada açılacak şekilde yeniden düzenlendi ve seçilen işler kaydedilerek .yapilacaklar bölümünde gösterilecek hale getirildi.
+11.05.2026 karmaşık js yerine daha basit bir yapıya geçildi mail denemeleri yapıldı
+13.05.2026 veritabanı yapısı gözden geçirildi, musteri_isler tablosu kaldırıldı, yapilacaklar tablosu araç bazlı iş atamaları için kullanılır.
+13.05.2026 araç silme sistemi eklendi, herhangi bir durumda araçları silme özelliği.
+13.05.2026 mail onay/red sistemi düzeltildi, tamam.php sayfası geliştirildi.

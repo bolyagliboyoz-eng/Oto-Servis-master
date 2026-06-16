@@ -1,0 +1,277 @@
+﻿* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg_color: #edf2f7;
+    --card_bg: #ffffff;
+    --accent: #2f6b8f;
+    --accent-strong: #1b4f73;
+    --text: #2f3c4f;
+    --muted: #6b7585;
+}
+
+body {
+    font-family: "Inter", "Arial", "Helvetica", sans-serif;
+    background-color: var(--bg_color);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+nav {
+    background-color: rgba(250, 246, 0, 0.62);
+    padding: 18px 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 10px;
+}
+
+nav h1 {
+    font-size: clamp(1.5rem, 3vw, 2.4rem);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 16px;
+    margin: 0;
+}
+
+nav ul li a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: #007bff;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+nav ul li a:hover {
+    background-color: #0056b3;
+    color: #ffffff;
+}
+
+h1 {
+    text-align: center;
+    margin: 24px auto;
+    font-size: clamp(2rem, 3vw, 3rem);
+    letter-spacing: 0.05em;
+    color: var(--accent-strong);
+}
+
+/* Kategoriler Grid Düzeni */
+.kategoriler {
+    width: min(1200px, 90%);
+    margin: 40px auto;
+    padding: 32px 28px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 24px;
+    background: linear-gradient(135deg, rgba(47, 107, 143, 0.06) 0%, rgba(27, 79, 115, 0.04) 100%);
+    border-radius: 28px;
+    min-height: auto;
+}
+
+/* Kategori Kartları - Kare Şekil */
+.kategori-card {
+    aspect-ratio: 1 / 1;
+    background-color: var(--card_bg);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 12px 40px rgba(47, 75, 108, 0.08);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 2px solid transparent;
+    text-align: center;
+}
+
+.kategori-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 24px 60px rgba(47, 107, 143, 0.15);
+    border-color: var(--accent);
+}
+
+.kategori-card h3 {
+    font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+    color: var(--accent-strong);
+    font-weight: 700;
+    word-break: break-word;
+}
+
+.kategori-card p {
+    font-size: 0.9rem;
+    color: var(--muted);
+    font-weight: 500;
+}
+
+.kategori-card .icon {
+    font-size: 2.5rem;
+    opacity: 0.8;
+    transition: all 0.3s ease;
+}
+
+.kategori-card:hover .icon {
+    transform: scale(1.2);
+    opacity: 1;
+}
+
+/* Kategori Kartı - Aktif Durumu */
+.kategori-card.active {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%);
+    color: #ffffff;
+    border-color: var(--accent-strong);
+}
+
+.kategori-card.active h3,
+.kategori-card.active p {
+    color: #ffffff;
+}
+
+/* İşlem Kartları */
+.kategori-card.is-card {
+    background: linear-gradient(135deg, rgba(250, 246, 0, 0.1) 0%, rgba(250, 246, 0, 0.05) 100%);
+    border: 2px solid rgba(250, 246, 0, 0.3);
+}
+
+.kategori-card.is-card h3 {
+    color: var(--accent-strong);
+    font-size: 1.2rem;
+}
+
+.kategori-card.is-card .fiyat {
+    color: var(--accent);
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-top: 8px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .kategoriler {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 18px;
+        padding: 20px;
+    }
+
+    .kategori-card {
+        padding: 18px;
+    }
+
+    .kategori-card h3 {
+        font-size: 1rem;
+    }
+
+    .kategori-card .icon {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .kategoriler {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 12px;
+        padding: 16px;
+    }
+
+    .kategori-card {
+        padding: 16px;
+    }
+
+    .kategori-card h3 {
+        font-size: 0.95rem;
+    }
+}
+
+.toolbar {
+    width: min(1200px, 90%);
+    margin: 24px auto 0;
+    display: flex;
+    justify-content: flex-start;
+    padding: 0 28px;
+}
+
+.back-btn {
+    border: none;
+    background-color: #1b4f73;
+    color: #ffffff;
+    padding: 12px 18px;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    box-shadow: 0 14px 30px rgba(27, 79, 115, 0.14);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.back-btn:hover {
+    transform: translateY(-1px);
+    background-color: #234f72;
+}
+
+.isler {
+    width: min(1200px, 90%);
+    margin: 24px auto 48px;
+    padding: 24px 28px 32px;
+    display: block;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(241, 247, 254, 0.95) 100%);
+    border-radius: 28px;
+    box-shadow: 0 24px 60px rgba(47, 75, 108, 0.08);
+}
+
+.isler-header {
+    margin-bottom: 22px;
+}
+
+.isler-header h2 {
+    font-size: clamp(1.6rem, 2.8vw, 2rem);
+    color: var(--accent-strong);
+    margin-bottom: 6px;
+}
+
+.isler-header p {
+    color: var(--muted);
+}
+
+.isler-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 24px;
+}
+
+@media (max-width: 768px) {
+    .toolbar {
+        padding: 0 20px;
+    }
+
+    .isler {
+        padding: 20px;
+    }
+
+    .isler-grid {
+        grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .toolbar {
+        padding: 0 16px;
+    }
+
+    .isler {
+        padding: 16px;
+    }
+
+    .isler-grid {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 16px;
+    }
+}
